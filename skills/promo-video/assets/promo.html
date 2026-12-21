@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Product promo</title>
+<!--
+  Generated product promos for the portfolio's Products section.
+  Open with ?p=reel | store | prompter. Every frame is a pure function of time,
+  so render.cjs can seek frame by frame and encode a seamless 8-second loop.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#060709;color:#e6e9ee;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .mono{font-family:'Geist Mono',ui-monospace,monospace}
+  .serif{font-family:'Instrument Serif',serif;font-style:italic}
+  .bg{position:absolute;inset:0;background:
+    radial-gradient(55% 65% at 76% 30%,rgba(255,36,36,.2),transparent 62%),
+    radial-gradient(45% 55% at 8% 92%,rgba(124,135,148,.16),transparent 60%),#060709}
+  .P .bg{background:radial-gradient(70% 45% at 50% 25%,rgba(255,36,36,.22),transparent 62%),radial-gradient(60% 40% at 20% 95%,rgba(124,135,148,.14),transparent 60%),#060709}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(220,228,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(220,228,240,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 65% 38%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse at 65% 38%,#000 15%,transparent 72%)}
+  .stage{position:absolute;inset:0;perspective:2200px}
+  .rig{position:absolute;transform-style:preserve-3d;will-change:transform}
+  .win{position:relative;width:100%;height:100%;background:linear-gradient(180deg,rgba(22,25,30,.95),rgba(11,13,16,.97));border:1px solid rgba(220,228,240,.1);border-radius:24px;overflow:hidden;
+    box-shadow:0 70px 140px -40px rgba(0,0,0,.85),0 40px 140px -50px rgba(255,36,36,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+  .bar{height:46px;display:flex;align-items:center;gap:8px;padding:0 18px;border-bottom:1px solid rgba(220,228,240,.07)}
+  .dot{width:11px;height:11px;border-radius:50%;background:#2a2e35}
+  .dot.r{background:#ff2424}
+  .sp{flex:1}
+  .pill{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid rgba(220,228,240,.12);color:#9aa3ae}
+  .muted{color:#7c8794}
+  .red{color:#ff2a2a}
+  .eyebrow{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7c8794}
+  .scene{display:none}
+  body[data-p=reel] .scene.reel,body[data-p=store] .scene.store,body[data-p=prompter] .scene.prompter{display:block}
+
+  /* ---------------- Reel Rhythm ---------------- */
+  .L .reel .rig{left:37%;top:8%;width:58%;height:70%}
+  .P .reel .rig{left:7%;top:4%;width:86%;height:60%}
+  .reel-body{display:grid;grid-template-columns:1.55fr 1fr;height:calc(100% - 46px)}
+  .P .reel-body{grid-template-columns:1fr;grid-template-rows:1.25fr 1fr}
+  .cal{padding:18px 18px 18px 20px;display:flex;flex-direction:column;border-right:1px solid rgba(220,228,240,.07)}
+  .P .cal{border-right:0;border-bottom:1px solid rgba(220,228,240,.07)}
+  .cal-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+  .cal-head h3{font-size:24px;font-weight:600;letter-spacing:-.03em}
+  .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+  .wk span{font-family:'Geist Mono',monospace;font-size:10px;color:#5b636e;text-align:center}
+  .days{flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);gap:6px}
+  .day{position:relative;border-radius:10px;background:rgba(220,228,240,.03);border:1px solid rgba(220,228,240,.05);padding:6px}
+  .day b{font-family:'Geist Mono',monospace;font-weight:400;font-size:10px;color:#6b7380}
+  .tile{position:absolute;left:6px;right:6px;bottom:6px;top:22px;border-radius:7px;overflow:hidden;
+    background:linear-gradient(160deg,#3a3f47,#14161a 70%);display:flex;align-items:flex-end;justify-content:space-between;padding:4px 5px}
+  .tile.hot{background:linear-gradient(160deg,#ff3b3b,#5a0010 80%)}
+  .tile i{width:0;height:0;border-left:7px solid rgba(255,255,255,.9);border-top:4px solid transparent;border-bottom:4px solid transparent}
+  .tile em{font-style:normal;font-family:'Geist Mono',monospace;font-size:8.5px;color:rgba(255,255,255,.85)}
+  .due{position:absolute;inset:-1px;border-radius:10px;border:1.5px solid #ff2424;box-shadow:0 0 24px rgba(255,36,36,.55)}
+  .due-l{position:absolute;left:6px;right:6px;bottom:6px;font-family:'Geist Mono',monospace;font-size:8.5px;color:#ff4a4a;white-space:nowrap}
+  .side{padding:22px;display:flex;flex-direction:column;gap:14px}
+  .big{font-size:52px;font-weight:600;letter-spacing:-.05em;line-height:1}
+  .big small{font-size:16px;font-weight:400;color:#7c8794;letter-spacing:0;margin-left:6px}
+  .chart{flex:1 1 0;min-height:80px;width:100%}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{border:1px solid rgba(220,228,240,.07);border-radius:12px;padding:10px}
+  .stat p{font-size:18px;font-weight:600;letter-spacing:-.03em}
+  .stat span{font-family:'Geist Mono',monospace;font-size:9.5px;color:#6b7380;text-transform:uppercase;letter-spacing:.12em}
+  .toast{position:absolute;width:330px;padding:14px 16px;border-radius:18px;background:rgba(20,23,28,.92);border:1px solid rgba(220,228,240,.12);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.8);backdrop-filter:blur(20px);display:flex;gap:12px;align-items:flex-start}
+  .L .reel .toast{right:3%;top:6%}
+  .P .reel .toast{left:50%;top:60%;margin-left:-165px}
+  .toast .ic{width:34px;height:34px;border-radius:10px;background:#ff2424;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+  .toast h4{font-size:14px;font-weight:600}
+  .toast p{font-size:12px;color:#9aa3ae;margin-top:2px}
+
+  /* ---------------- CreatorStore ---------------- */
+  .L .store .rig{left:36%;top:7%;width:59%;height:72%}
+  .P .store .rig{left:6%;top:4%;width:88%;height:60%}
+  .url{flex:1;margin:0 14px;height:28px;border-radius:9px;background:rgba(220,228,240,.05);display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#9aa3ae}
+  .banner{height:28%;position:relative;background:radial-gradient(70% 120% at 85% 0%,rgba(255,36,36,.45),transparent 60%),linear-gradient(120deg,#20242a,#0f1114);display:flex;align-items:flex-end;padding:18px 22px;gap:14px}
+  .P .banner{height:24%}
+  .ava{width:62px;height:62px;border-radius:50%;background:conic-gradient(from 200deg,#ff2424,#c3c9d2,#5b636e,#ff2424);padding:3px}
+  .ava div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#6b7380,#1a1d22)}
+  .banner h3{font-size:22px;font-weight:600;letter-spacing:-.03em}
+  .follow{margin-left:auto;background:#e6e9ee;color:#0b0c0e;border-radius:999px;font-size:12px;font-weight:600;padding:8px 16px}
+  .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px 22px}
+  .card{border-radius:16px;border:1px solid rgba(220,228,240,.08);background:rgba(220,228,240,.025);overflow:hidden}
+  .img{height:120px;position:relative;overflow:hidden}
+  .P .img{height:150px}
+  .card .meta{padding:10px 12px 12px}
+  .card h5{font-size:13px;font-weight:600;letter-spacing:-.01em}
+  .card .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+  .price{font-family:'Geist Mono',monospace;font-size:12px;color:#c3c9d2}
+  .buy{font-size:11px;font-weight:600;border-radius:999px;padding:6px 12px;background:#ff2424;color:#fff;position:relative}
+  .rev{position:absolute;left:22px;bottom:18px;padding:12px 16px;border-radius:16px;border:1px solid rgba(220,228,240,.1);background:rgba(14,16,20,.9);display:flex;align-items:center;gap:16px}
+  .P .rev{bottom:16px}
+  .rev p{font-size:24px;font-weight:600;letter-spacing:-.04em}
+  .cut{font-family:'Geist Mono',monospace;font-size:10px;padding:5px 9px;border-radius:999px;background:rgba(255,36,36,.14);color:#ff4a4a;letter-spacing:.06em}
+  .plus{position:absolute;left:150px;top:-10px;font-family:'Geist Mono',monospace;font-size:13px;color:#ff4a4a;font-weight:500}
+  .sheet{position:absolute;right:0;top:46px;bottom:0;width:38%;background:#101216;border-left:1px solid rgba(220,228,240,.1);padding:22px;display:flex;flex-direction:column;gap:14px;
+    box-shadow:-40px 0 80px -30px rgba(0,0,0,.8);transform:translateX(calc((1 - var(--p,0)) * 105%))}
+  .P .sheet{left:0;right:0;top:auto;width:auto;height:56%;border-left:0;border-top:1px solid rgba(220,228,240,.1);border-radius:22px 22px 0 0;transform:translateY(calc((1 - var(--p,0)) * 105%))}
+  .sheet h4{font-size:20px;font-weight:600;letter-spacing:-.03em}
+  .line{display:flex;justify-content:space-between;font-size:13px;padding:12px 0;border-bottom:1px solid rgba(220,228,240,.07)}
+  .field{height:42px;border-radius:12px;border:1px solid rgba(220,228,240,.12);display:flex;align-items:center;padding:0 14px;font-family:'Geist Mono',monospace;font-size:12px;color:#9aa3ae;gap:10px}
+  .pay{margin-top:auto;height:48px;border-radius:14px;background:#e6e9ee;color:#0b0c0e;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;position:relative;overflow:hidden}
+  .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(0,0,0,.2);border-top-color:#0b0c0e}
+  .done{position:absolute;inset:0;background:#ff2424;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+  .cursor{position:absolute;left:0;top:0;width:26px;height:26px;z-index:20;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+  .ripple{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:2px solid rgba(255,255,255,.8);z-index:19}
+
+  /* ---------------- Prompter ---------------- */
+  .L .prompter .rig{left:47%;top:6%;width:350px;height:720px}
+  .P .prompter .rig{left:50%;top:3%;width:420px;height:860px;margin-left:-210px}
+  .phone{width:100%;height:100%;border-radius:58px;padding:11px;background:linear-gradient(145deg,#c3c9d2,#4b525c 30%,#1a1d22 60%,#8a929e);box-shadow:0 80px 140px -40px rgba(0,0,0,.9),0 50px 160px -50px rgba(255,36,36,.6)}
+  .screen{position:relative;width:100%;height:100%;border-radius:48px;overflow:hidden;background:#0b0c0e}
+  .cam{position:absolute;inset:0;background:radial-gradient(38% 30% at 50% 52%,rgba(150,156,166,.55),transparent 70%),radial-gradient(60% 40% at 50% 95%,rgba(90,96,106,.5),transparent 70%),linear-gradient(180deg,#191b20,#0c0d10)}
+  .face{position:absolute;left:50%;top:40%;width:44%;height:30%;margin-left:-22%;border-radius:50%;background:radial-gradient(circle at 45% 40%,rgba(200,205,212,.35),rgba(60,64,72,.15) 60%,transparent 70%);filter:blur(6px)}
+  .shoulders{position:absolute;left:12%;right:12%;bottom:-6%;height:34%;border-radius:50% 50% 0 0;background:radial-gradient(circle at 50% 0%,rgba(120,126,136,.35),rgba(30,33,38,.6) 70%);filter:blur(4px)}
+  .island{position:absolute;left:50%;top:14px;width:112px;height:32px;margin-left:-56px;border-radius:20px;background:#000;display:flex;align-items:center;justify-content:flex-end;padding-right:12px}
+  .island i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3b4a66,#050608 70%)}
+  .script{position:absolute;left:14px;right:14px;top:58px;height:200px;border-radius:22px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+  .P .script{height:230px}
+  .lines{position:absolute;left:20px;right:16px;top:0}
+  .lines p{height:44px;display:flex;align-items:center;font-size:23px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+  .P .lines p{font-size:27px;height:50px}
+  .focus{position:absolute;left:0;top:50%;width:4px;height:30px;margin-top:-15px;border-radius:0 4px 4px 0;background:#ff2424}
+  .recpill{position:absolute;left:50%;top:276px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);font-family:'Geist Mono',monospace;font-size:12px}
+  .P .recpill{top:306px}
+  .recpill b{width:8px;height:8px;border-radius:50%;background:#ff2424}
+  .controls{position:absolute;left:0;right:0;bottom:30px;display:flex;flex-direction:column;align-items:center;gap:18px}
+  .seg{display:flex;padding:4px;border-radius:999px;background:rgba(0,0,0,.5);font-size:12px;position:relative}
+  .seg span{padding:6px 14px;border-radius:999px;position:relative;z-index:1}
+  .seg .knob{position:absolute;top:4px;bottom:4px;left:4px;width:72px;border-radius:999px;background:rgba(230,233,238,.18)}
+  .shutter{width:76px;height:76px;border-radius:50%;border:4px solid #e6e9ee;display:flex;align-items:center;justify-content:center}
+  .shutter i{background:#ff2424;display:block}
+  .saved{position:absolute;left:16px;right:16px;bottom:140px;padding:12px 14px;border-radius:16px;background:rgba(20,23,28,.92);border:1px solid rgba(220,228,240,.12);display:flex;align-items:center;gap:10px;font-size:13px}
+  .saved .ic{width:28px;height:28px;border-radius:50%;background:#ff2424;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .chips{position:absolute;left:73%;top:16%;display:flex;flex-direction:column;gap:12px}
+  .P .chips{display:none}
+  .chip{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(20,23,28,.75);border:1px solid rgba(220,228,240,.1);font-size:14px;backdrop-filter:blur(12px);white-space:nowrap}
+  .chip i{width:8px;height:8px;border-radius:50%;background:#ff2424;box-shadow:0 0 12px rgba(255,36,36,.8)}
+  .chip.g i{background:#c3c9d2;box-shadow:none}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="grid"></div>
+
+<!-- Reel Rhythm -->
+<div class="scene reel stage">
+  <div class="rig" id="reel-rig">
+    <div class="win">
+      <div class="bar"><span class="dot r"></span><span class="dot"></span><span class="dot"></span>
+        <span class="mono muted" style="font-size:12px;margin-left:12px">reel-rhythm</span><span class="sp"></span>
+        <span class="pill mono" id="sync">● Synced</span></div>
+      <div class="reel-body">
+        <div class="cal">
+          <div class="cal-head"><h3>December</h3><span class="eyebrow">Publishing calendar</span></div>
+          <div class="wk"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+          <div class="days" id="days"></div>
+        </div>
+        <div class="side">
+          <span class="eyebrow">Views · last 30 days</span>
+          <p class="big"><span id="views">0</span><small>views</small></p>
+          <svg class="chart" id="chart" viewBox="0 0 300 120" preserveAspectRatio="none">
+            <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2424" stop-opacity=".35"/><stop offset="1" stop-color="#ff2424" stop-opacity="0"/></linearGradient></defs>
+            <path id="area" fill="url(#fill)" />
+            <path id="line" fill="none" stroke="#ff2a2a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+            <circle id="head" r="4" fill="#fff" />
+          </svg>
+          <div class="stats">
+            <div class="stat"><p id="s1">0</p><span>Reels</span></div>
+            <div class="stat"><p id="s2">0%</p><span>Eng. rate</span></div>
+            <div class="stat"><p id="s3">0</p><span>Due</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="reel-toast"><div class="ic">31</div><div><h4>Upload due in 1 hour</h4><p>Google Calendar · reminder synced from Reel Rhythm</p></div></div>
+</div>
+
+<!-- CreatorStore -->
+<div class="scene store stage">
+  <div class="rig" id="store-rig">
+    <div class="win">
+      <div class="bar"><span class="dot r"></span><span class="dot"></span><span class="dot"></span>
+        <div class="url mono"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#7c8794" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>creatorstore.app/@studio.maya</div>
+      </div>
+      <div class="banner"><div class="ava"><div></div></div><div><h3>Studio Maya</h3><p class="mono muted" style="font-size:11px;margin-top:3px">@studio.maya · 248K followers</p></div><span class="follow">Follow</span></div>
+      <div class="prods" id="prods"></div>
+      <div class="rev" id="rev"><div><span class="eyebrow" style="font-size:9.5px">Revenue today</span><p id="revn">£12,456</p></div><span class="cut">0% MARKETPLACE CUT</span><span class="plus" id="plus">+£24</span></div>
+      <div class="sheet" id="sheet">
+        <span class="eyebrow">Checkout · Stripe</span>
+        <h4>Lightroom Preset Pack</h4>
+        <div class="line"><span class="muted">Digital download</span><span class="mono">£24.00</span></div>
+        <div class="field"><span>💳</span>•••• •••• •••• 4242</div>
+        <div class="field"><span>@</span>fan@inbox.com</div>
+        <div class="pay" id="pay"><span id="paytxt">Pay £24.00</span><span class="spin" id="spin" style="display:none"></span><div class="done" id="done">✓ Payment complete</div></div>
+      </div>
+    </div>
+  </div>
+  <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#0b0c0e" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <div class="ripple" id="ripple"></div>
+</div>
+
+<!-- Prompter -->
+<div class="scene prompter stage">
+  <div class="rig" id="pr-rig">
+    <div class="phone"><div class="screen">
+      <div class="cam"><div class="face"></div><div class="shoulders"></div></div>
+      <div class="island"><i></i></div>
+      <div class="script"><div class="focus"></div><div class="lines" id="lines"></div></div>
+      <div class="recpill" id="recpill"><b></b><span id="timer">00:00</span></div>
+      <div class="saved" id="saved"><div class="ic">✓</div><div><b>Saved to Photos</b><p class="muted" style="font-size:11px">take_014.mp4 · 1080p</p></div></div>
+      <div class="controls">
+        <div class="seg"><div class="knob" id="knob"></div><span>Scroll</span><span>Chunks</span></div>
+        <div class="shutter"><i id="shut"></i></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="chips" id="chips">
+    <div class="chip"><i></i>Script under the front camera</div>
+    <div class="chip g"><i></i>Scroll or chunk mode</div>
+    <div class="chip g"><i></i>Records on-device</div>
+    <div class="chip"><i></i>Saves straight to camera roll</div>
+  </div>
+</div>
+
+<script>
+const Q = new URLSearchParams(location.search);
+const P = Q.get('p') || 'reel';
+document.body.dataset.p = P;
+const LAND = innerWidth >= innerHeight;
+document.body.classList.add(LAND ? 'L' : 'P');
+
+const D = 8;
+const TAU = Math.PI * 2;
+const cl = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const lerp = (a, b, x) => a + (b - a) * x;
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Math.round(n).toLocaleString('en-GB');
+const outro = (t) => 1 - eio(seg(t, 7.3, 7.9));
+const sway = (el, t, ry, rx) => {
+  const s = Math.sin((TAU * t) / D), c = Math.cos((TAU * t) / D);
+  el.style.transform = `rotateY(${ry + 3 * s}deg) rotateX(${rx + 1.5 * c}deg) translateZ(0)`;
+};
+const appear = (el, p, dy = 14) => {
+  el.style.opacity = p;
+  el.style.transform = `translateY(${(1 - p) * dy}px) scale(${0.96 + 0.04 * p})`;
+};
+
+/* ---------------------------------------------------------- Reel Rhythm */
+function setupReel() {
+  const days = $('days');
+  const reels = [1, 3, 4, 7, 9, 10, 12, 14, 16, 17, 19, 21, 23, 24, 26, 28];
+  const hot = [10, 17, 24];
+  const views = ['8.2K', '12.4K', '5.1K', '21K', '9.8K', '64K', '7.7K', '11K', '14K', '88K', '6.4K', '19K', '9.1K', '103K', '13K', '16K'];
+  const tiles = [];
+  let due;
+  for (let d = 1; d <= 35; d++) {
+    const cell = document.createElement('div');
+    cell.className = 'day';
+    const n = d <= 31 ? d : d - 31;
+    cell.innerHTML = `<b style="${d > 31 ? 'opacity:.35' : ''}">${n}</b>`;
+    const k = reels.indexOf(d);
+    if (k >= 0) {
+      const t = document.createElement('div');
+      t.className = 'tile' + (hot.includes(d) ? ' hot' : '');
+      t.innerHTML = `<i></i><em>${views[k]}</em>`;
+      cell.appendChild(t);
+      tiles.push(t);
+    }
+    if (d === 30) {
+      due = document.createElement('div');
+      due.innerHTML = '<div class="due"></div><span class="due-l">DUE 18:00</span>';
+      due.style.position = 'absolute'; due.style.inset = '0';
+      cell.appendChild(due);
+    }
+    days.appendChild(cell);
+  }
+  // chart path
+  const pts = [];
+  for (let i = 0; i < 30; i++) {
+    const x = (i / 29) * 300;
+    const trend = Math.pow(i / 29, 1.6) * 92;
+    const wob = Math.sin(i * 1.7) * 7 + Math.sin(i * 0.6) * 5 + (i === 16 ? 18 : 0) + (i === 23 ? 24 : 0);
+    pts.push([x, 112 - trend - wob]);
+  }
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const line = $('line'), area = $('area'), head = $('head');
+  line.setAttribute('d', d);
+  area.setAttribute('d', `${d} L300,120 L0,120 Z`);
+  const len = line.getTotalLength();
+  line.style.strokeDasharray = len;
+  const rig = $('reel-rig'), toast = $('reel-toast'), sync = $('sync');
+
+  return (t) => {
+    const o = outro(t);
+    sway(rig, t, LAND ? -16 : -4, LAND ? 7 : 9);
+    tiles.forEach((el, i) => appear(el, eo(seg(t, 0.35 + i * 0.15, 0.85 + i * 0.15)) * o, 10));
+    const pd = eo(seg(t, 3.0, 3.5)) * o;
+    due.style.opacity = pd * (0.75 + 0.25 * Math.sin(t * 6));
+    const pc = eio(seg(t, 0.9, 4.6));
+    $('views').textContent = fmt(128400 * pc * o);
+    line.style.strokeDashoffset = len * (1 - pc);
+    line.style.opacity = o;
+    area.style.opacity = pc * o;
+    const hp = line.getPointAtLength(len * Math.max(0.001, pc));
+    head.setAttribute('cx', hp.x); head.setAttribute('cy', hp.y);
+    head.style.opacity = pc > 0.01 ? o : 0;
+    $('s1').textContent = Math.round(16 * eo(seg(t, 0.35, 2.9)) * o);
+    $('s2').textContent = (8.7 * eo(seg(t, 1.2, 4.2)) * o).toFixed(1) + '%';
+    $('s3').textContent = Math.round(eo(seg(t, 3.0, 3.4)) * o);
+    const pt = eo(seg(t, 4.5, 5.1)) * o;
+    toast.style.opacity = pt;
+    toast.style.transform = `translate${LAND ? 'X' : 'Y'}(${(1 - pt) * 40}px) scale(${0.95 + 0.05 * pt})`;
+    sync.style.color = t > 4.5 && t < 7.3 ? '#ff4a4a' : '#9aa3ae';
+    sync.style.borderColor = t > 4.5 && t < 7.3 ? 'rgba(255,36,36,.4)' : 'rgba(220,228,240,.12)';
+  };
+}
+
+/* ---------------------------------------------------------- CreatorStore */
+function setupStore() {
+  const items = [
+    { name: 'Lightroom Preset Pack', price: '£24', art: 'radial-gradient(circle at 30% 30%,#ff3b3b,transparent 55%),radial-gradient(circle at 75% 70%,#8a929e,transparent 50%),#15171b' },
+    { name: 'Oversized Logo Hoodie', price: '£45', art: 'linear-gradient(160deg,#2b3038,#0f1114)' },
+    { name: 'Editing Masterclass', price: '£79', art: 'linear-gradient(135deg,#5a0010,#14161a 60%),#14161a' },
+  ];
+  const prods = $('prods');
+  const cards = items.map((it, i) => {
+    const c = document.createElement('div');
+    c.className = 'card';
+    const glyph = i === 1
+      ? '<div style="position:absolute;left:50%;top:50%;width:46%;height:64%;transform:translate(-50%,-46%);border-radius:18px 18px 8px 8px;background:linear-gradient(180deg,#3a3f47,#1d2025);box-shadow:inset 0 -10px 20px rgba(0,0,0,.4)"><div style="margin:30% auto 0;width:40%;height:14%;border-radius:4px;background:#ff2424"></div></div>'
+      : i === 2
+      ? '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><div style="margin-left:4px;width:0;height:0;border-left:13px solid #0b0c0e;border-top:8px solid transparent;border-bottom:8px solid transparent"></div></div></div>'
+      : '<div style="position:absolute;left:12px;bottom:10px;font-family:Geist Mono,monospace;font-size:10px;color:rgba(255,255,255,.8)">12 PRESETS · .XMP</div>';
+    c.innerHTML = `<div class="img" style="background:${it.art}">${glyph}</div><div class="meta"><h5>${it.name}</h5><div class="row"><span class="price">${it.price}</span><span class="buy">Buy</span></div></div>`;
+    prods.appendChild(c);
+    return c;
+  });
+  const buy = cards[0].querySelector('.buy');
+  const rig = $('store-rig'), sheet = $('sheet'), cursor = $('cursor'), ripple = $('ripple');
+  const pay = $('pay'), spin = $('spin'), paytxt = $('paytxt'), done = $('done'), revn = $('revn'), plus = $('plus');
+  const center = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+  return (t) => {
+    const o = outro(t);
+    sway(rig, t, LAND ? -15 : -3, LAND ? 6 : 8);
+    cards.forEach((c, i) => appear(c, eo(seg(t, 0.25 + i * 0.18, 0.95 + i * 0.18)) * o, 24));
+    const ps = eio(seg(t, 2.65, 3.2)) * o;
+    sheet.style.setProperty('--p', ps);
+    // cursor path: start -> Buy (1.3-2.4) -> Pay (3.4-4.1) -> away
+    const start = [innerWidth * (LAND ? 0.9 : 0.85), innerHeight * (LAND ? 0.86 : 0.7)];
+    const b = center(buy), p = center(pay);
+    let pos;
+    if (t < 2.4) pos = [lerp(start[0], b[0], eio(seg(t, 1.3, 2.4))), lerp(start[1], b[1], eio(seg(t, 1.3, 2.4)))];
+    else if (t < 4.2) pos = [lerp(b[0], p[0], eio(seg(t, 3.35, 4.1))), lerp(b[1], p[1], eio(seg(t, 3.35, 4.1)))];
+    else pos = [lerp(p[0], start[0], eio(seg(t, 5.4, 6.6))), lerp(p[1], start[1], eio(seg(t, 5.4, 6.6)))];
+    const press = (at) => Math.max(0, 1 - Math.abs(t - at) / 0.12);
+    const pr = Math.max(press(2.5), press(4.2));
+    cursor.style.transform = `translate(${pos[0] - 4}px,${pos[1] - 3}px) scale(${1 - pr * 0.18})`;
+    cursor.style.opacity = seg(t, 1.1, 1.4) * (1 - seg(t, 6.4, 6.8));
+    const rp = t > 2.5 && t < 3.0 ? seg(t, 2.5, 3.0) : t > 4.2 && t < 4.7 ? seg(t, 4.2, 4.7) : 0;
+    const rpos = t < 3.5 ? b : p;
+    ripple.style.left = rpos[0] + 'px'; ripple.style.top = rpos[1] + 'px';
+    ripple.style.opacity = rp ? (1 - rp) * 0.9 : 0;
+    ripple.style.transform = `scale(${0.3 + rp * 1.4})`;
+    buy.style.transform = `scale(${1 - press(2.5) * 0.12})`;
+    pay.style.transform = `scale(${1 - press(4.2) * 0.04})`;
+    const loading = t > 4.25 && t < 4.85;
+    spin.style.display = loading ? 'block' : 'none';
+    spin.style.transform = `rotate(${t * 720}deg)`;
+    paytxt.style.display = loading ? 'none' : 'inline';
+    const pd = eo(seg(t, 4.85, 5.1));
+    done.style.transform = `translateY(${(1 - pd) * 100}%)`;
+    const pr2 = eo(seg(t, 5.0, 5.6)) * o;
+    revn.textContent = '£' + fmt(12456 + 24 * pr2);
+    revn.style.color = t > 5.0 && t < 6.2 ? '#ff4a4a' : '#e6e9ee';
+    plus.style.opacity = seg(t, 5.0, 5.2) * (1 - seg(t, 5.9, 6.4));
+    plus.style.transform = `translateY(${-24 * eo(seg(t, 5.0, 6.4))}px)`;
+  };
+}
+
+/* ---------------------------------------------------------- Prompter */
+function setupPrompter() {
+  const script = [
+    'Hey — quick one today.',
+    'Three things I wish',
+    'I knew before my',
+    'first tech job.',
+    'Number one:',
+    'ship small, ship often.',
+    'Number two:',
+    'ask the dumb question.',
+    'Number three —',
+  ];
+  const lines = $('lines');
+  const els = script.map((s) => { const p = document.createElement('p'); p.textContent = s; lines.appendChild(p); return p; });
+  const LH = LAND ? 44 : 50;
+  const boxH = LAND ? 200 : 230;
+  const rig = $('pr-rig'), rec = $('recpill'), timer = $('timer'), shut = $('shut'), saved = $('saved'), knob = $('knob');
+  const chips = [...document.querySelectorAll('.chip')];
+
+  return (t) => {
+    const o = outro(t);
+    sway(rig, t, LAND ? -12 : -4, LAND ? 4 : 5);
+    const recording = t > 0.7 && t < 6.3;
+    const pRec = eio(seg(t, 0.55, 0.85)) * (1 - eio(seg(t, 6.25, 6.55)));
+    const sz = lerp(60, 30, pRec);
+    shut.style.width = sz + 'px'; shut.style.height = sz + 'px';
+    shut.style.borderRadius = lerp(30, 8, pRec) + 'px';
+    rec.style.opacity = pRec;
+    const secs = Math.floor(Math.max(0, Math.min(t, 6.3) - 0.7));
+    timer.textContent = '00:' + String(secs).padStart(2, '0');
+    // continuous scroll while recording; reset invisibly during the outro
+    const prog = t < 7.6 ? eio(seg(t, 0.8, 6.2)) : 0;
+    const offset = prog * (script.length - 3.2) * LH;
+    lines.style.transform = `translateY(${boxH / 2 - LH / 2 - offset}px)`;
+    const vis = t < 7.6 ? 1 - seg(t, 7.3, 7.6) : seg(t, 7.65, 7.95);
+    lines.style.opacity = vis;
+    els.forEach((el, i) => {
+      const dist = Math.abs(i * LH - offset) / LH;
+      el.style.color = dist < 0.5 ? '#ffffff' : 'rgba(230,233,238,' + Math.max(0.18, 0.6 - dist * 0.18) + ')';
+    });
+    const ps = eo(seg(t, 6.55, 6.95)) * o;
+    saved.style.opacity = ps;
+    saved.style.transform = `translateY(${(1 - ps) * 20}px)`;
+    knob.style.transform = `translateX(${0}px)`;
+    chips.forEach((c, i) => {
+      const p = eo(seg(t, 0.3 + i * 0.25, 0.9 + i * 0.25)) * o;
+      c.style.opacity = p;
+      c.style.transform = `translateX(${(1 - p) * 30}px)`;
+    });
+  };
+}
+
+const render = { reel: setupReel, store: setupStore, prompter: setupPrompter }[P]();
+window.__render = (t) => render(((t % D) + D) % D);
+window.__ready = document.fonts.ready.then(() => true);
+if (!Q.has('capture')) {
+  const s = performance.now();
+  const loop = (now) => { window.__render((now - s) / 1000); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+} else window.__render(0);
+</script>
+</body>
+</html>

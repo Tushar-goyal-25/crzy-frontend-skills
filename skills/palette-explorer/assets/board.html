@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#18191b;font-family:Geist,sans-serif;padding:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px;width:1600px}
+.p{border-radius:22px;overflow:hidden;background:#222;border:1px solid #2c2d30}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:#d9dadc}
+.top b{font-size:20px;letter-spacing:-.02em}.top span{font-family:'Geist Mono';font-size:11px;color:#8b8d91;letter-spacing:.12em;text-transform:uppercase}
+.row{display:grid;grid-template-columns:1.25fr 1fr}
+.hero{position:relative;height:300px;padding:26px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.orb{position:absolute;right:-40px;top:-30px;width:250px;height:250px;border-radius:50%;filter:saturate(1.1)}
+.eb{font-family:'Geist Mono';font-size:10px;letter-spacing:.2em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.eb i{width:7px;height:7px;border-radius:50%}
+h1{font-size:46px;line-height:.92;letter-spacing:-.05em;font-weight:600;position:relative}
+h1 em{font-family:'Instrument Serif';font-weight:400;font-style:italic;letter-spacing:-.02em;-webkit-background-clip:text;background-clip:text;color:transparent}
+.btns{display:flex;gap:8px;position:relative}
+.btn{border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:600}
+.chip{border-radius:999px;padding:4px 10px;font-family:'Geist Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.sw{display:flex;gap:0;height:46px}.sw div{flex:1;display:flex;align-items:flex-end;padding:6px 8px;font-family:'Geist Mono';font-size:9.5px}
+</style></head><body>
+<script>
+const P=[
+ {g:'Two accents',n:'5 · Riptide',d:'Teal + coral',dk:{bg:'#071012',fg:'#E6EEEE',mu:'#8A9BA0',a:'#19D3C5',a2:'#FF6B5B',on:'#04201E'},lt:{bg:'#F3F6F5',fg:'#0F1D1F',mu:'#56676A',a:'#0F766E',a2:'#E0503F',on:'#fff'}},
+ {g:'Two accents',n:'6 · Voltage',d:'Red + electric blue',dk:{bg:'#07080C',fg:'#E8EAF0',mu:'#8E96A3',a:'#FF2A3D',a2:'#2F7BFF',on:'#fff'},lt:{bg:'#F3F4F7',fg:'#12141B',mu:'#575F6C',a:'#D0142C',a2:'#1D4ED8',on:'#fff'}},
+ {g:'Two accents',n:'7 · Acid Sunset',d:'Magenta + amber',dk:{bg:'#0B0A0C',fg:'#F0EBEE',mu:'#A099A0',a:'#FF3EA5',a2:'#FFB224',on:'#fff'},lt:{bg:'#F7F3F2',fg:'#1C1418',mu:'#665C62',a:'#C2185B',a2:'#B45309',on:'#fff'}},
+ {g:'Darker & moodier',n:'8 · Oxblood',d:'Charcoal, warm grey, deep wine',dk:{bg:'#0E0A0A',fg:'#EDE6E4',mu:'#8F8584',a:'#C8384E',a2:'#5A1622',on:'#fff'},lt:{bg:'#F4F1EE',fg:'#1E1515',mu:'#6A5F5D',a:'#7F1D2D',a2:'#C27C86',on:'#fff'}},
+ {g:'Darker & moodier',n:'9 · Petrol',d:'Ink, sea grey, petrol teal',dk:{bg:'#061012',fg:'#E3ECEC',mu:'#7F9594',a:'#2AB3A6',a2:'#0E4D52',on:'#03201D'},lt:{bg:'#EFF3F2',fg:'#0E1A1B',mu:'#526664',a:'#0F5F63',a2:'#6FB1AA',on:'#fff'}},
+ {g:'Darker & moodier',n:'10 · Plum Noir',d:'Black, mauve grey, plum',dk:{bg:'#0C0910',fg:'#EDE8F2',mu:'#958CA0',a:'#A66BFF',a2:'#4B2466',on:'#fff'},lt:{bg:'#F4F2F6',fg:'#191420',mu:'#625A6E',a:'#6B2FB0',a2:'#B794E6',on:'#fff'}},
+ {g:'Warm luxury',n:'11 · Espresso & Gold',d:'Espresso, cream, gold',dk:{bg:'#120E0B',fg:'#F2EADF',mu:'#A89A8A',a:'#D4A24C',a2:'#7A5634',on:'#1A120A'},lt:{bg:'#F5EFE6',fg:'#2A1E16',mu:'#74665A',a:'#8A6116',a2:'#D9B77A',on:'#fff'}},
+ {g:'Warm luxury',n:'12 · Champagne',d:'Soft black, stone, champagne',dk:{bg:'#0D0D0F',fg:'#F1EEE8',mu:'#A7A39C',a:'#E8C98F',a2:'#B08D57',on:'#1A140A'},lt:{bg:'#FAF7F1',fg:'#1F1C17',mu:'#6E6960',a:'#8C6A2E',a2:'#D8BF8E',on:'#fff'}},
+ {g:'Warm luxury',n:'13 · Terracotta',d:'Clay, sand, terracotta',dk:{bg:'#110D0A',fg:'#F2E9E1',mu:'#A39385',a:'#E07A4F',a2:'#F2C9A0',on:'#fff'},lt:{bg:'#F7F1EA',fg:'#24180F',mu:'#6F5F52',a:'#A8461F',a2:'#E6A57E',on:'#fff'}},
+ {g:'Near-monochrome',n:'14 · Ink & Neon',d:'Pure black/white, tiny neon green',dk:{bg:'#000000',fg:'#F5F5F5',mu:'#8A8A8A',a:'#39FF14',a2:'#FFFFFF',on:'#000'},lt:{bg:'#FFFFFF',fg:'#0A0A0A',mu:'#5E5E5E',a:'#0A0A0A',a2:'#15803D',on:'#fff'}},
+ {g:'Near-monochrome',n:'15 · Paper & Signal',d:'Greyscale with a blood-orange dot',dk:{bg:'#0B0B0B',fg:'#EDEDED',mu:'#8C8C8C',a:'#FF4D00',a2:'#EDEDED',on:'#fff'},lt:{bg:'#FAFAFA',fg:'#111111',mu:'#5C5C5C',a:'#C2410C',a2:'#9A9A9A',on:'#fff'}},
+ {g:'More',n:'16 · Arctic',d:'Navy black, frost grey, ice blue',dk:{bg:'#050A10',fg:'#E8F1F8',mu:'#8FA3B5',a:'#7DD3FC',a2:'#E0F2FE',on:'#04131F'},lt:{bg:'#F2F6F9',fg:'#0B1622',mu:'#566676',a:'#0369A1',a2:'#7DD3FC',on:'#fff'}},
+ {g:'More',n:'17 · Forest & Brass',d:'Deep green, sage, brass',dk:{bg:'#08100C',fg:'#E7EDE8',mu:'#8E9A90',a:'#C9A227',a2:'#2F5D46',on:'#120F02'},lt:{bg:'#F2F4EF',fg:'#121A15',mu:'#5B675E',a:'#7A5F0F',a2:'#5E8F74',on:'#fff'}},
+ {g:'More',n:'18 · Cyberpunk',d:'Violet black, cyan + hot magenta',dk:{bg:'#0A0614',fg:'#EEEAF7',mu:'#9790AB',a:'#00F0FF',a2:'#FF00A8',on:'#04161A'},lt:{bg:'#F5F3FA',fg:'#150F22',mu:'#5F5873',a:'#0E7490',a2:'#BE185D',on:'#fff'}},
+];
+const lum=(h)=>{const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255};
+const hero=(c,dark)=>`<div class="hero" style="background:${c.bg};color:${c.fg}">
+ <div class="orb" style="background:radial-gradient(circle at 35% 30%,${dark?'#ffffffcc':'#ffffff'},transparent 22%),radial-gradient(circle at 60% 65%,${c.a},transparent 55%),radial-gradient(circle at 40% 50%,${c.a2},${c.bg} 72%)"></div>
+ <div class="eb" style="color:${c.mu}"><i style="background:${c.a}"></i>Now · AI Native Engineer</div>
+ <h1>Tushar<br><em style="background-image:linear-gradient(100deg,${c.fg},${c.a2} 45%,${c.a})">Goyal.</em></h1>
+ <div class="btns"><span class="btn" style="background:${c.a};color:${c.on}">See my work</span><span class="btn" style="border:1px solid ${c.mu}55">Book a call</span><span class="chip" style="align-self:center;background:${c.a}22;color:${c.a}">Current</span></div></div>`;
+document.body.innerHTML=P.map(p=>`<div class="p"><div class="top"><b>${p.n}</b><span>${p.g} · ${p.d}</span></div><div class="row">${hero(p.dk,1)}${hero(p.lt,0)}</div>
+<div class="sw">${[['bg',p.dk.bg],['neutral',p.dk.mu],['accent',p.dk.a],['accent 2',p.dk.a2],['light accent',p.lt.a],['light bg',p.lt.bg]].map(([k,v],i)=>`<div style="background:${v};color:${lum(v)>0.45?'#000':'#fff'}">${k}<br>${v}</div>`).join('')}</div></div>`).join('');
+</script></body></html>

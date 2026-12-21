@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design system — all colours are HSL channels so Tailwind can add alpha.
+   Dark is the default; .light is applied by next-themes for the light theme. */
+
+@layer base {
+  :root,
+  .dark {
+    --background: 220 18% 3%;
+    --foreground: 216 22% 92%;
+    --surface: 220 15% 6%;
+    --surface-2: 216 13% 10%;
+
+    --card: 220 15% 6%;
+    --card-foreground: 216 22% 92%;
+    --popover: 220 15% 7%;
+    --popover-foreground: 216 22% 92%;
+
+    --primary: 0 100% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 216 12% 11%;
+    --secondary-foreground: 216 22% 92%;
+    --muted: 216 12% 11%;
+    --muted-foreground: 214 9% 55%;
+    --accent: 0 100% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 216 12% 14%;
+    --input: 216 12% 16%;
+    --ring: 0 100% 58%;
+
+    /* black · cold steel · signal red */
+    --glow-1: 0 100% 56%;
+    --glow-2: 214 12% 62%;
+    --glow-3: 352 100% 36%;
+    --glow-4: 213 16% 38%;
+    --steel: 214 14% 72%;
+
+    --glass: 220 14% 8%;
+    --glass-alpha: 0.6;
+    --hairline: 214 30% 90%;
+    --hairline-alpha: 0.08;
+
+    --radius: 1rem;
+    color-scheme: dark;
+  }
+
+  .light {
+    --background: 220 14% 96%;
+    --foreground: 214 12% 13%;
+    --surface: 0 0% 100%;
+    --surface-2: 220 12% 92%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 214 12% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 214 12% 13%;
+
+    --primary: 357 90% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 12% 92%;
+    --secondary-foreground: 214 12% 13%;
+    --muted: 220 12% 92%;
+    --muted-foreground: 217 7% 40%;
+    --accent: 357 92% 46%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 220 10% 85%;
+    --input: 220 10% 83%;
+    --ring: 357 90% 38%;
+
+    --glow-1: 357 92% 48%;
+    --glow-2: 216 8% 55%;
+    --glow-3: 352 100% 34%;
+    --glow-4: 213 12% 45%;
+    --steel: 214 10% 40%;
+
+    --glass: 220 20% 98%;
+    --glass-alpha: 0.72;
+    --hairline: 214 20% 15%;
+    --hairline-alpha: 0.1;
+    color-scheme: light;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+    color: hsl(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+}
+
+@layer components {
+  .glass {
+    background: hsl(var(--glass) / var(--glass-alpha));
+    border: 1px solid hsl(var(--hairline) / var(--hairline-alpha));
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
+  }
+
+  .hairline {
+    border-color: hsl(var(--hairline) / var(--hairline-alpha));
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      hsl(var(--foreground)) 0%,
+      hsl(var(--steel)) 30%,
+      hsl(var(--primary)) 55%,
+      hsl(var(--glow-3)) 70%,
+      hsl(var(--foreground)) 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-pan 7s linear infinite;
+  }
+
+  .text-shine {
+    background-image: linear-gradient(
+      110deg,
+      hsl(var(--muted-foreground)) 35%,
+      hsl(var(--foreground)) 50%,
+      hsl(var(--muted-foreground)) 65%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+  }
+
+  .text-fade {
+    background-image: linear-gradient(180deg, hsl(var(--foreground)) 30%, hsl(var(--foreground) / 0.45));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground;
+  }
+
+  .section-pad {
+    @apply px-5 sm:px-8 md:px-12 lg:px-16;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Animated conic border — wrap content in .border-beam > .border-beam-inner */
+  .border-beam {
+    position: relative;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from var(--beam-angle, 0deg),
+      transparent 0%,
+      hsl(var(--glow-1)) 10%,
+      hsl(var(--steel)) 20%,
+      transparent 30%,
+      transparent 100%
+    );
+    animation: beam-spin 5s linear infinite;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--hairline) / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--hairline) / 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent);
+    mask-image: linear-gradient(180deg, #000 60%, transparent);
+  }
+
+  .noise {
+    pointer-events: none;
+    position: fixed;
+    inset: -50%;
+    z-index: 90;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain 1.2s steps(6) infinite;
+  }
+  .light .noise {
+    opacity: 0.03;
+  }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes gradient-pan {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes shine {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes ken-burns {
+  0% { transform: scale(1.05) translate3d(0, 0, 0); }
+  100% { transform: scale(1.22) translate3d(-3%, -2%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}

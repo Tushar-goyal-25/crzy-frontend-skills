@@ -11,6 +11,10 @@ Claude Code skills for building motion-heavy, Apple-grade frontends — extracte
 | [`visual-qa`](skills/visual-qa/SKILL.md) | Playwright screenshots across themes/viewports, contact sheets, interaction tests |
 | [`contrast-audit`](skills/contrast-audit/SKILL.md) | axe-core WCAG AA contrast audit in both themes + fix playbook |
 
+## Full frontend template
+
+[`template/`](template/README.md) is the complete, runnable site these skills came from (React + Vite + Tailwind + shadcn, every section, shader, motion primitive, config and the promo video generator). Contact details and personal photos are replaced with placeholders.
+
 ## Install
 
 Personal (all projects):
